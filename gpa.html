@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPA Calculator - Academic Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon">AA</div>
+            <span class="logo-text">Academic Assist</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li class="nav-item">
+                <a href="index.html">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="attendance.html">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span class="nav-text">Attendance Cut</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a href="gpa.html">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                        <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
+                    </svg>
+                    <span class="nav-text">GPA Calculator</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="modules.html">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    <span class="nav-text">Modules / Syllabus</span>
+                </a>
+            </li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <button onclick="clearSessionData()" class="clear-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                <span>Clear All Data</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+        <header>
+            <h1 class="welcome-msg">GPA Calculator</h1>
+            <p class="subtitle">Calculate your semester GPA by entering your grades. Calculations are weighted by subject course credits.</p>
+        </header>
+        
+        <div class="content-body">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">Calculate GPA (10-Point Scale)</h2>
+                    <span class="badge badge-neutral">Scale: O (10) - C (5)</span>
+                </div>
+                
+                <form id="gpa-form" onsubmit="saveGPA(event)">
+                    <div class="form-grid" id="gpa-grid-container" style="grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                    
+                    <!-- GPA Calculation Result Banner -->
+                    <div class="gpa-result-box" id="gpa-result-banner" style="display: none;">
+                        <div>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem;">
+                                Semester GPA
+                            </h3>
+                            <p style="font-size: 0.95rem; color: var(--text-muted);" id="gpa-feedback-text">
+                                Select grades to calculate GPA.
+                            </p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <span style="font-size: 0.85rem; color: var(--text-muted); text-align: right; line-height: 1.2;">
+                                Weighted average<br>of graded courses
+                            </span>
+                            <div class="gpa-value-circle" id="gpa-circle-val">
+                                0.00
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+                        <button type="submit" class="btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                                <line x1="8" y1="6" x2="16" y2="6"></line>
+                                <line x1="16" y1="14" x2="16" y2="18"></line>
+                                <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"></path>
+                            </svg>
+                            Calculate and Save GPA
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- New Grade Point Calculation Section -->
+            <div class="panel-card" style="margin-top: 2rem;">
+                <div class="panel-header">
+                    <h2 class="panel-title">Specific Grade Point Calculator</h2>
+                    <span class="badge badge-neutral">Based on Mark Weightage</span>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem; max-width: 400px;">
+                    <label class="form-label" style="display: block; margin-bottom: 0.5rem;">Course Type</label>
+                    <select id="course-type-select" class="form-select" onchange="updateMarkInputs()">
+                        <option value="GPAT">Theory Course (GPAT)</option>
+                        <option value="GPAL">Lab Course (GPAL)</option>
+                        <option value="GPALoT">Lab-Oriented Theory Course (GPALoT)</option>
+                    </select>
+                </div>
+
+                <div id="mark-inputs-container" class="form-grid">
+                    <!-- Dynamic inputs based on course type -->
+                </div>
+
+                <div class="gpa-result-box" id="mark-result-banner" style="display: none; background-color: var(--primary-glow); border-color: var(--primary); margin-top: 1.5rem;">
+                    <div>
+                        <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">
+                            Calculated Result
+                        </h3>
+                        <p style="font-size: 0.95rem; color: var(--text-muted);">
+                            Weighted average calculated using the specific course formula.
+                        </p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <span style="font-size: 0.85rem; color: var(--text-muted); text-align: right; line-height: 1.2;">
+                            Final Weighted<br>Score (%)
+                        </span>
+                        <div class="gpa-value-circle" id="mark-val-circle" style="background: var(--primary);">
+                            0.0
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const SUBJECTS = {
+            "tech_comm":          {"name": "Technical Communication II", "credits": 2},
+            "eng_graphics":        {"name": "Engineering Graphics", "credits": 4},
+            "dsa":                 {"name": "Data Structures and Algorithm", "credits": 4},
+            "eng_practices":       {"name": "Engineering practices Lab (Civil and Mechanical)", "credits": 2},
+            "probability":         {"name": "Probability and Inferential Statistics", "credits": 4},
+            "tamil_tech":          {"name": "Tamil and Technology", "credits": 1},
+            "digital_principles":  {"name": "Digital Principles and Computer Architecture", "credits": 3},
+            "python_prog":         {"name": "Python Programming", "credits": 3},
+        };
+
+        const GRADE_OPTIONS = ['O', 'A+', 'A', 'B+', 'B', 'C', 'U'];
+        
+        const GRADE_POINTS = {
+            'O': 10, 'A+': 9, 'A': 8, 'B+': 7, 'B': 6, 'C': 5, 'U': 0
+        };
+
+        function clearSessionData() {
+            if (confirm("Are you sure you want to clear all saved attendance and GPA data?")) {
+                localStorage.removeItem('academic_attendance');
+                localStorage.removeItem('academic_gpa');
+                window.location.reload();
+            }
+        }
+
+        // Render inputs and trigger initial calculation
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('gpa-grid-container');
+            const savedData = JSON.parse(localStorage.getItem('academic_gpa') || '{}');
+            
+            let html = '';
+            for (const [key, sub] of Object.entries(SUBJECTS)) {
+                const savedGrade = savedData[key] || 'None';
+                
+                let optionsHTML = `<option value="None" ${savedGrade === 'None' ? 'selected' : ''}>- Select Grade -</option>`;
+                GRADE_OPTIONS.forEach(opt => {
+                    let pts = GRADE_POINTS[opt];
+                    optionsHTML += `<option value="${opt}" ${savedGrade === opt ? 'selected' : ''}>${opt} (${pts})</option>`;
+                });
+
+                html += `
+                    <div class="stat-card" style="min-height: 120px; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 1rem;">
+                        <div style="flex: 1;">
+                            <div style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 600; margin-bottom: 0.25rem;">
+                                ${sub.name}
+                            </div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">
+                                Credits: <strong>${sub.credits}</strong>
+                            </div>
+                        </div>
+                        
+                        <div style="width: 140px;">
+                            <select name="grade_${key}" id="grade_${key}" class="form-select" onchange="recalculateGPA()">
+                                ${optionsHTML}
+                            </select>
+                        </div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+
+            recalculateGPA();
+            updateMarkInputs();
+        });
+
+        // --- Specific Mark Calculation Logic ---
+        function updateMarkInputs() {
+            const type = document.getElementById('course-type-select').value;
+            const container = document.getElementById('mark-inputs-container');
+            let html = '';
+
+            if (type === 'GPAT') {
+                html = `
+                    <div class="form-group">
+                        <label class="form-label">Internal Assessment 1 (out of 75)</label>
+                        <input type="number" id="gpat_a" class="form-input" placeholder="Max: 75" oninput="calculateSpecificMark()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Internal Assessment 2 (out of 50)</label>
+                        <input type="number" id="gpat_b" class="form-input" placeholder="Max: 50" oninput="calculateSpecificMark()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">End Semester Exam (out of 100)</label>
+                        <input type="number" id="gpat_c" class="form-input" placeholder="Max: 100" oninput="calculateSpecificMark()">
+                    </div>
+                `;
+            } else if (type === 'GPAL') {
+                html = `
+                    <div class="form-group">
+                        <label class="form-label">Lab Assessment 1 (out of 50)</label>
+                        <input type="number" id="gpal_a" class="form-input" placeholder="Max: 50" oninput="calculateSpecificMark()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Lab Assessment 2 (out of 50)</label>
+                        <input type="number" id="gpal_b" class="form-input" placeholder="Max: 50" oninput="calculateSpecificMark()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">End Semester Lab Exam (out of 50)</label>
+                        <input type="number" id="gpal_c" class="form-input" placeholder="Max: 50" oninput="calculateSpecificMark()">
+                    </div>
+                `;
+            } else if (type === 'GPALoT') {
+                html = `
+                    <div class="form-group">
+                        <label class="form-label">Theory Assessment 1 (out of 75)</label>
+                        <input type="number" id="gpalot_a" class="form-input" placeholder="Max: 75" oninput="calculateSpecificMark()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Theory Assessment 2 (out of 75)</label>
+                        <input type="number" id="gpalot_b" class="form-input" placeholder="Max: 75" oninput="calculateSpecificMark()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Lab Assessment (out of 50)</label>
+                        <input type="number" id="gpalot_c" class="form-input" placeholder="Max: 50" oninput="calculateSpecificMark()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">End Sem Theory Exam (out of 100)</label>
+                        <input type="number" id="gpalot_d" class="form-input" placeholder="Max: 100" oninput="calculateSpecificMark()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">End Sem Lab Exam (out of 100)</label>
+                        <input type="number" id="gpalot_e" class="form-input" placeholder="Max: 100" oninput="calculateSpecificMark()">
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+            document.getElementById('mark-result-banner').style.display = 'none';
+        }
+
+        function calculateSpecificMark() {
+            const type = document.getElementById('course-type-select').value;
+            let result = 0;
+
+            if (type === 'GPAT') {
+                const a = parseFloat(document.getElementById('gpat_a').value) || 0;
+                const b = parseFloat(document.getElementById('gpat_b').value) || 0;
+                const c = parseFloat(document.getElementById('gpat_c').value) || 0;
+                const scoreA = (a / 75) * 24;
+                const scoreB = (b / 50) * 16;
+                const scoreC = (c / 100) * 60;
+                result = (scoreA + scoreB + scoreC);
+            } else if (type === 'GPAL') {
+                const a = parseFloat(document.getElementById('gpal_a').value) || 0;
+                const b = parseFloat(document.getElementById('gpal_b').value) || 0;
+                const c = parseFloat(document.getElementById('gpal_c').value) || 0;
+                const scoreD = ((a + b) / 100) * 60;
+                const scoreC = (c / 50) * 40;
+                result = (scoreD + scoreC);
+            } else if (type === 'GPALoT') {
+                const a = parseFloat(document.getElementById('gpalot_a').value) || 0;
+                const b = parseFloat(document.getElementById('gpalot_b').value) || 0;
+                const c = parseFloat(document.getElementById('gpalot_c').value) || 0;
+                const d = parseFloat(document.getElementById('gpalot_d').value) || 0;
+                let e = parseFloat(document.getElementById('gpalot_e').value) || 0;
+                const f = ((a + b) / 150) * 19;
+                const g = (c / 50) * 6;
+                const h = (d / 100) * 25;
+                const scoreE = e / 2;
+                result = (f + g + h + scoreE);
+            }
+
+            const banner = document.getElementById('mark-result-banner');
+            const circle = document.getElementById('mark-val-circle');
+
+            if (result > 0) {
+                circle.textContent = result.toFixed(1);
+                banner.style.display = 'flex';
+            } else {
+                banner.style.display = 'none';
+            }
+        }
+
+        // Calculate GPA dynamically
+        function recalculateGPA() {
+            let totalPoints = 0;
+            let totalCredits = 0;
+            let activeGradesCount = 0;
+
+            for (const [key, sub] of Object.entries(SUBJECTS)) {
+                const selectElement = document.getElementById(`grade_${key}`);
+                if (selectElement) {
+                    const grade = selectElement.value;
+                    if (grade && grade !== 'None') {
+                        const points = GRADE_POINTS[grade];
+                        totalPoints += points * sub.credits;
+                        totalCredits += sub.credits;
+                        activeGradesCount++;
+                    }
+                }
+            }
+
+            const resultBanner = document.getElementById('gpa-result-banner');
+            const feedbackText = document.getElementById('gpa-feedback-text');
+            const circleVal = document.getElementById('gpa-circle-val');
+
+            if (activeGradesCount > 0) {
+                const gpa = (totalPoints / totalCredits).toFixed(2);
+                circleVal.textContent = gpa;
+                
+                let feedback = '';
+                if (gpa >= 9.0) {
+                    feedback = `<span style="color: var(--success); font-weight: 600;">Outstanding performance!</span> Candidate for first-class with distinction.`;
+                } else if (gpa >= 8.0) {
+                    feedback = `<span style="color: var(--primary); font-weight: 600;">Excellent job!</span> Excellent academic standing.`;
+                } else if (gpa >= 6.0) {
+                    feedback = `<span style="color: var(--warning); font-weight: 600;">Good standing!</span> Safe academic standing.`;
+                } else {
+                    feedback = `<span style="color: var(--danger); font-weight: 600;">Needs improvement.</span> Focus on raising your scores.`;
+                }
+                
+                feedbackText.innerHTML = feedback;
+                resultBanner.style.display = 'flex';
+            } else {
+                resultBanner.style.display = 'none';
+            }
+        }
+
+        // Save action
+        function saveGPA(event) {
+            event.preventDefault();
+            const data = {};
+            for (const key of Object.keys(SUBJECTS)) {
+                const selectElement = document.getElementById(`grade_${key}`);
+                if (selectElement) {
+                    data[key] = selectElement.value;
+                }
+            }
+            localStorage.setItem('academic_gpa', JSON.stringify(data));
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

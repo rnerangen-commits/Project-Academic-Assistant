@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Dashboard - Academic Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon">AA</div>
+            <span class="logo-text">Academic Assist</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li class="nav-item active">
+                <a href="index.html">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="attendance.html">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span class="nav-text">Attendance Cut</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="gpa.html">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                        <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
+                    </svg>
+                    <span class="nav-text">GPA Calculator</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="modules.html">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    <span class="nav-text">Modules / Syllabus</span>
+                </a>
+            </li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <button onclick="clearSessionData()" class="clear-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                <span>Clear All Data</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+        <header>
+            <h1 class="welcome-msg">Academic Dashboard</h1>
+            <p class="subtitle">Overview of your academic progress, attendance status, and GPA calculation.</p>
+        </header>
+        
+        <div class="content-body">
+            <!-- Stat Cards Grid -->
+            <div class="dashboard-grid">
+                <!-- Stat Card: Attendance -->
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Overall Attendance</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20v-6M6 20V10M18 20V4M3 20h18"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-value" id="overall-attendance-val">0.0%</div>
+                    <div class="stat-desc" id="overall-attendance-desc">No attendance data entered yet.</div>
+                </div>
+
+                <!-- Stat Card: GPA -->
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Semester GPA</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </div>
+                    <div class="stat-value" id="gpa-val">N/A</div>
+                    <div class="stat-desc" id="gpa-desc">No grades entered yet.</div>
+                </div>
+
+                <!-- Stat Card: Registered Courses -->
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Registered Courses</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-value">8</div>
+                    <div class="stat-desc">Syllabus units ready to browse. <a href="modules.html" style="color: var(--primary); text-decoration: underline;">View Modules</a></div>
+                </div>
+            </div>
+
+            <!-- Attendance Detailed Report Table Container -->
+            <div class="panel-card" id="report-panel" style="display: none;">
+                <div class="panel-header">
+                    <h2 class="panel-title">Attendance Detailed Report</h2>
+                    <span class="badge badge-neutral">75% Target</span>
+                </div>
+                
+                <table class="responsive-table">
+                    <thead>
+                        <tr>
+                            <th>Subject Name</th>
+                            <th>Attended / Total</th>
+                            <th>Percentage</th>
+                            <th>Status</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="report-table-body">
+                        <!-- Populated dynamically via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const SUBJECTS = {
+            "tech_comm":          {"name": "Technical Communication II", "total": 32, "credits": 2},
+            "eng_graphics":        {"name": "Engineering Graphics", "total": 94, "credits": 4},
+            "dsa":                 {"name": "Data Structures and Algorithm", "total": 114, "credits": 4},
+            "eng_practices":       {"name": "Engineering practices Lab (Civil and Mechanical)", "total": 26, "credits": 2},
+            "probability":         {"name": "Probability and Inferential Statistics", "total": 58, "credits": 4},
+            "tamil_tech":          {"name": "Tamil and Technology", "total": 15, "credits": 1},
+            "digital_principles":  {"name": "Digital Principles and Computer Architecture", "total": 73, "credits": 3},
+            "python_prog":         {"name": "Python Programming", "total": 54, "credits": 3},
+        };
+
+        const GRADE_POINTS = {
+            'O': 10, 'A+': 9, 'A': 8, 'B+': 7, 'B': 6, 'C': 5, 'U': 0
+        };
+
+        // JavaScript implementation of RemainingClasses
+        function RemainingClasses(attended, total) {
+            const required = Math.ceil(0.75 * total);
+            return attended - required;
+        }
+
+        function clearSessionData() {
+            if (confirm("Are you sure you want to clear all saved attendance and GPA data?")) {
+                localStorage.removeItem('academic_attendance');
+                localStorage.removeItem('academic_gpa');
+                window.location.reload();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load attendance data
+            const attendanceData = JSON.parse(localStorage.getItem('academic_attendance') || '{}');
+            // Load GPA data
+            const gpaData = JSON.parse(localStorage.getItem('academic_gpa') || '{}');
+
+            // Process Attendance Data
+            let totalConducted = 0;
+            let totalAttended = 0;
+            let enteredCount = 0;
+            const tableBody = document.getElementById('report-table-body');
+            const reportPanel = document.getElementById('report-panel');
+
+            let reportHTML = '';
+
+            for (const [key, sub] of Object.entries(SUBJECTS)) {
+                const val = attendanceData[key];
+                if (val !== undefined && val !== null && val !== '') {
+                    const attended = parseInt(val, 10);
+                    const total = sub.total;
+                    const remaining = RemainingClasses(attended, total);
+                    const pct = total > 0 ? ((attended / total) * 100).toFixed(1) : '0.0';
+                    
+                    totalAttended += attended;
+                    totalConducted += total;
+                    enteredCount++;
+
+                    const statusClass = remaining >= 0 ? 'badge-safe' : 'badge-shortage';
+                    const statusText = remaining >= 0 ? 'Safe' : 'Shortage';
+                    const detailHTML = remaining >= 0 
+                        ? `<span style="color: var(--success);">Can cut <strong>${remaining}</strong> classes</span>`
+                        : `<span style="color: var(--danger);">Need to attend <strong>${Math.abs(remaining)}</strong> classes</span>`;
+
+                    reportHTML += `
+                        <tr>
+                            <td style="font-weight: 500;">${sub.name}</td>
+                            <td>${attended} / ${total}</td>
+                            <td>${pct}%</td>
+                            <td><span class="badge ${statusClass}">${statusText}</span></td>
+                            <td>${detailHTML}</td>
+                        </tr>
+                    `;
+                }
+            }
+
+            if (enteredCount > 0) {
+                const overallPct = totalConducted > 0 ? ((totalAttended / totalConducted) * 100).toFixed(1) : '0.0';
+                document.getElementById('overall-attendance-val').textContent = `${overallPct}%`;
+                document.getElementById('overall-attendance-desc').innerHTML = `Weighted across ${enteredCount} subjects. <a href="attendance.html" style="color: var(--primary); text-decoration: underline;">Edit</a>`;
+                
+                tableBody.innerHTML = reportHTML;
+                reportPanel.style.display = 'block';
+            } else {
+                document.getElementById('overall-attendance-val').textContent = '0.0%';
+                document.getElementById('overall-attendance-desc').innerHTML = `No attendance data entered yet. <a href="attendance.html" style="color: var(--primary); text-decoration: underline;">Enter attendance</a>`;
+            }
+
+            // Process GPA Data
+            let totalPoints = 0;
+            let totalCredits = 0;
+            let activeGradesCount = 0;
+
+            for (const [key, sub] of Object.entries(SUBJECTS)) {
+                const grade = gpaData[key];
+                if (grade && grade !== 'None') {
+                    const points = GRADE_POINTS[grade] !== undefined ? GRADE_POINTS[grade] : 0;
+                    totalPoints += points * sub.credits;
+                    totalCredits += sub.credits;
+                    activeGradesCount++;
+                }
+            }
+
+            if (activeGradesCount > 0) {
+                const gpa = (totalPoints / totalCredits).toFixed(2);
+                document.getElementById('gpa-val').textContent = gpa;
+                document.getElementById('gpa-desc').innerHTML = `Calculated across ${activeGradesCount} courses. <a href="gpa.html" style="color: var(--primary); text-decoration: underline;">Edit</a>`;
+            } else {
+                document.getElementById('gpa-val').textContent = 'N/A';
+                document.getElementById('gpa-desc').innerHTML = `No grades entered yet. <a href="gpa.html" style="color: var(--primary); text-decoration: underline;">Calculate GPA</a>`;
+            }
+        });
+    </script>
+</body>
+</html>

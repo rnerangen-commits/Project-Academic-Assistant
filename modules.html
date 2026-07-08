@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modules & Syllabus - Academic Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon">AA</div>
+            <span class="logo-text">Academic Assist</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li class="nav-item">
+                <a href="index.html">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="attendance.html">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span class="nav-text">Attendance Cut</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="gpa.html">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                        <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
+                    </svg>
+                    <span class="nav-text">GPA Calculator</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a href="modules.html">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    <span class="nav-text">Modules / Syllabus</span>
+                </a>
+            </li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <button onclick="clearSessionData()" class="clear-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                <span>Clear All Data</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+        <header>
+            <h1 class="welcome-msg">Modules & Course Syllabus</h1>
+            <p class="subtitle">Explore the syllabus, unit topics, and modules for each of the 8 core subjects.</p>
+        </header>
+        
+        <div class="content-body">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">Syllabus Directory</h2>
+                    <span class="badge badge-neutral">5 Units / Subject</span>
+                </div>
+                
+                <!-- Subject tabs selection -->
+                <div class="subject-tabs" id="subject-tabs-container">
+                    <!-- Populated dynamically via JS -->
+                </div>
+                
+                <!-- Modules lists container -->
+                <div class="modules-container" id="modules-container">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const SUBJECTS = {
+            "tech_comm":          {"name": "Technical Communication II", "total": 32},
+            "eng_graphics":        {"name": "Engineering Graphics", "total": 94},
+            "dsa":                 {"name": "Data Structures and Algorithm", "total": 114},
+            "eng_practices":       {"name": "Engineering practices Lab (Civil and Mechanical)", "total": 26},
+            "probability":         {"name": "Probability and Inferential Statistics", "total": 58},
+            "tamil_tech":          {"name": "Tamil and Technology", "total": 15},
+            "digital_principles":  {"name": "Digital Principles and Computer Architecture", "total": 73},
+            "python_prog":         {"name": "Python Programming", "total": 54},
+        };
+
+        const MODULES = {
+            "tech_comm": [
+                {"title": "Unit 1: Introduction to Technical Communication", "topics": ["Listening and Speaking Skills", "Phonetics and Pronunciation", "Conversational English", "Active Listening Techniques"]},
+                {"title": "Unit 2: Reading and Vocabulary Development", "topics": ["Reading Comprehension", "Speed Reading Techniques", "Technical Vocabulary", "Word Formation and Context Clues"]},
+                {"title": "Unit 3: Elements of Grammar and Technical Writing", "topics": ["Parts of Speech & Tenses", "Sentence Structures", "Cohesive Devices", "Paragraph Writing & Summarizing"]},
+                {"title": "Unit 4: Report Writing and Proposals", "topics": ["Types of Technical Reports", "Structure of a Report", "Writing Business Proposals", "Documentation and Formatting"]},
+                {"title": "Unit 5: Presentation Skills and Group Discussions", "topics": ["Body Language & Delivery", "Visual Aids & Slide Design", "Group Discussion Strategies", "Mock Interview Preparation"]}
+            ],
+            "eng_graphics": [
+                {"title": "Unit 1: Plane Curves and Freehand Sketching", "topics": ["Conics (Ellipse, Parabola, Hyperbola)", "Involutes and Cycloids", "Orthographic Projection Principles", "Freehand Sketching of 3D Objects"]},
+                {"title": "Unit 2: Projection of Points, Lines, and Planes", "topics": ["Projection of Points in Four Quadrants", "Projection of Straight Lines (True Length/Inclination)", "Projection of Plane Surfaces (Triangular, Pentagonal, Circular)"]},
+                {"title": "Unit 3: Projection of Solids", "topics": ["Projection of Prisms and Pyramids", "Projection of Cylinders and Cones", "Axis Inclined to One Reference Plane"]},
+                {"title": "Unit 4: Section of Solids and Development of Surfaces", "topics": ["Section Planes and Sectional Views", "True Shape of Sections", "Development of Lateral Surfaces (Prisms, Pyramids, Cylinders, Cones)"]},
+                {"title": "Unit 5: Isometric and Perspective Projections", "topics": ["Isometric Scale and Isometric Projection", "Isometric Views of Simple and Compound Solids", "Perspective Projection of Prisms and Pyramids"]}
+            ],
+            "dsa": [
+                {"title": "Unit 1: Introduction and Linear Data Structures", "topics": ["Abstract Data Types (ADTs)", "List ADT (Array, Singly Linked List, Doubly Linked List)", "Stack ADT (Implementation, Applications like Parenthesis Matching)", "Queue ADT (Circular Queue, Deque)"]},
+                {"title": "Unit 2: Non-Linear Data Structures - Trees", "topics": ["Tree Terminology and Traversals (Inorder, Preorder, Postorder)", "Binary Search Tree (BST) Operations", "AVL Trees (Rotations and Balancing)", "Binary Heaps and Heap Sort"]},
+                {"title": "Unit 3: Non-Linear Data Structures - Graphs", "topics": ["Graph Representations (Adjacency Matrix/List)", "Graph Traversals (BFS, DFS)", "Topological Sort", "Shortest Path Algorithms (Dijkstra, Floyd-Warshall)", "Minimum Spanning Trees (Prim, Kruskal)"]},
+                {"title": "Unit 4: Sorting, Searching, and Hashing", "topics": ["Sorting Algorithms (Insertion, Shell, Quick, Merge)", "Linear and Binary Search", "Hashing Techniques & Hash Functions", "Collision Resolution (Chaining, Open Addressing)"]},
+                {"title": "Unit 5: Algorithm Design Techniques", "topics": ["Divide and Conquer (Merge Sort, Binary Search)", "Greedy Algorithms (Huffman Coding, Fractional Knapsack)", "Dynamic Programming (Floyd-Warshall, 0/1 Knapsack)", "Backtracking (N-Queens)"]}
+            ],
+            "eng_practices": [
+                {"title": "Unit 1: Civil Engineering Practices", "topics": ["Plumbing: Pipeline joints, valves, water meter fitting", "Woodwork: Half-lap joint, Mortise & Tenon joint"]},
+                {"title": "Unit 2: Mechanical Engineering Practices", "topics": ["Welding: Butt joints, Lap joints, T-joints", "Machining: Turning, Facing, Drilling", "Sheet Metal Work: Trays, Funnels"]},
+                {"title": "Unit 3: Electrical Engineering Practices", "topics": ["Residential house wiring (staircase, fluorescent lamp)", "Measurement of electrical quantities (voltage, current, power)", "Earthing principles and safety practices"]},
+                {"title": "Unit 4: Electronics Engineering Practices", "topics": ["Soldering simple electronic circuits on PCB", "Study of logic gates, resistors, capacitors, and diodes", "Assembling a battery charger/power supply circuit"]},
+                {"title": "Unit 5: Laboratory Safety and Project Execution", "topics": ["General safety guidelines in workshop", "Tool handling and maintenance", "Mini project documentation and showcase"]}
+            ],
+            "probability": [
+                {"title": "Unit 1: Probability and Random Variables", "topics": ["Axioms of Probability & Conditional Probability", "Bayes' Theorem", "Discrete and Continuous Random Variables", "Mathematical Expectation, Variance, and Moments"]},
+                {"title": "Unit 2: Standard Distributions", "topics": ["Discrete: Binomial, Poisson, Geometric Distributions", "Continuous: Uniform, Exponential, Normal Distributions", "Applications and Properties of Distributions"]},
+                {"title": "Unit 3: Two-Dimensional Random Variables", "topics": ["Joint Distributions (Discrete & Continuous)", "Marginal and Conditional Distributions", "Covariance and Correlation Coefficient", "Linear Regression and Central Limit Theorem"]},
+                {"title": "Unit 4: Testing of Hypothesis", "topics": ["Large Sample Tests (Z-test for mean and proportion)", "Small Sample Tests (t-test for mean, F-test for variance)", "Chi-Square Test for Goodness of Fit and Independence of Attributes"]},
+                {"title": "Unit 5: Design of Experiments", "topics": ["Analysis of Variance (ANOVA)", "One-Way Classification (Completely Randomized Design)", "Two-Way Classification (Randomized Block Design)", "Latin Square Design"]}
+            ],
+            "tamil_tech": [
+                {"title": "Unit 1: Weaving and Ceramic Technology in Ancient Tamil Literature", "topics": ["Weaving technology in Sangam era", "Ceramics and pottery findings in Keezhadi excavations", "Textile design and dyeing processes in ancient Tamil Nadu"]},
+                {"title": "Unit 2: Agriculture, Irrigation, and Metallurgy", "topics": ["Kallanai Dam (Grand Anicut) - Ancient civil engineering", "Iron and steel making (Wootz steel production)", "Agriculture tools and water management techniques"]},
+                {"title": "Unit 3: Scientific Thoughts in Tamil Literature", "topics": ["Concepts of nature, astronomy, and geography in Sangam poetry", "Traditional medicine (Siddha) and health science"]},
+                {"title": "Unit 4: Marine Technology and Architecture of Tamils", "topics": ["Ship building and maritime trade of Cholas/Pandyas", "Ancient ports (Poompuhar, Muziris)", "Temple architecture and stone masonry (Mahabalipuram, Tanjore)"]},
+                {"title": "Unit 5: Modern Technology in Tamil", "topics": ["Tamil Computing history and development", "Digitalization of ancient manuscripts", "Localization, Tamil keyboards, and Unicode standards"]}
+            ],
+            "digital_principles": [
+                {"title": "Unit 1: Combinational Logic Circuits", "topics": ["Number Systems and Boolean Algebra", "Simplification using K-Maps", "Adders, Subtractors, Code Converters", "Multiplexers, Demultiplexers, Decoders, Encoders"]},
+                {"title": "Unit 2: Synchronous Sequential Logic", "topics": ["Latches and Flip-Flops (SR, JK, D, T)", "Analysis of Clocked Sequential Circuits", "Design of Counters (Up/Down, Ring, Johnson)", "Shift Registers (SISO, SIPO, PISO, PIPO)"]},
+                {"title": "Unit 3: Computer Organization and Instructions", "topics": ["Components of a Computer System", "Instruction Set Architecture (ISA)", "Addressing Modes", "MIPS Instruction Representation & Operations"]},
+                {"title": "Unit 4: Processor and Pipeline Control", "topics": ["Datapath Design & Control Unit Implementation", "Pipelining Concepts and Hazards (Data, Control, Structural)", "Super-scalar Processors"]},
+                {"title": "Unit 5: Memory System and I/O Organization", "topics": ["Memory Hierarchy: Cache Memory (Direct, Associative Mapping)", "Virtual Memory and Paging", "I/O Techniques: Interrupts, Direct Memory Access (DMA)", "Bus Structures"]}
+            ],
+            "python_prog": [
+                {"title": "Unit 1: Algorithmic Problem Solving and Python Basics", "topics": ["Algorithms, Flowcharts, Pseudocode", "Python Interpreter, Interactive Mode, Script Mode", "Variables, Data Types, Operators, Expressions"]},
+                {"title": "Unit 2: Control Flow and Functions", "topics": ["Conditional Statements (if, if-else, if-elif-else)", "Looping (while, for, break, continue, pass)", "Function Definition, Parameters, Arguments, Return Values", "Recursion and Lambda Functions"]},
+                {"title": "Unit 3: Compound Data Types", "topics": ["Lists (Operations, Slicing, Methods, List Comprehension)", "Tuples (Immutability, Packing/Unpacking)", "Dictionaries (Key-Value pairs, Methods)", "Sets (Operations, Methods)"]},
+                {"title": "Unit 4: Files, Modules, and Packages", "topics": ["File Handling: Reading, Writing, Appending", "Command Line Arguments", "Importing Modules & Standard Libraries (math, random, os)", "Creating Custom Packages"]},
+                {"title": "Unit 5: Exception Handling and OOP Concepts", "topics": ["Errors and Exception Handling (try-except-finally)", "Classes and Objects", "Attributes, Methods, Constructors (`__init__`)", "Inheritance and Polymorphism"]}
+            ]
+        };
+
+        function clearSessionData() {
+            if (confirm("Are you sure you want to clear all saved attendance and GPA data?")) {
+                localStorage.removeItem('academic_attendance');
+                localStorage.removeItem('academic_gpa');
+                window.location.reload();
+            }
+        }
+
+        // Render Tabs and Syllabus content dynamically
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabsContainer = document.getElementById('subject-tabs-container');
+            const modulesContainer = document.getElementById('modules-container');
+            
+            let tabsHTML = '';
+            let modulesHTML = '';
+            let isFirst = true;
+
+            for (const [key, sub] of Object.entries(SUBJECTS)) {
+                // Render Tab Button
+                tabsHTML += `
+                    <button class="tab-btn ${isFirst ? 'active' : ''}" onclick="showSubject('${key}', this)">
+                        ${sub.name}
+                    </button>
+                `;
+
+                // Render Accordion for Subject Units
+                let accordionHTML = '';
+                const units = MODULES[key];
+                units.forEach(unit => {
+                    let topicsHTML = '';
+                    unit.topics.forEach(topic => {
+                        topicsHTML += `<li class="topic-item">${topic}</li>`;
+                    });
+
+                    accordionHTML += `
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>${unit.title}</span>
+                                <div class="accordion-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="accordion-content">
+                                <ul class="topic-list">
+                                    ${topicsHTML}
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                modulesHTML += `
+                    <div id="syllabus_${key}" class="syllabus-block" style="display: ${isFirst ? 'block' : 'none'};">
+                        <div class="accordion">
+                            ${accordionHTML}
+                        </div>
+                    </div>
+                `;
+
+                isFirst = false;
+            }
+
+            tabsContainer.innerHTML = tabsHTML;
+            modulesContainer.innerHTML = modulesHTML;
+        });
+
+        // Tab switching functionality
+        function showSubject(subjectKey, tabElement) {
+            const blocks = document.querySelectorAll('.syllabus-block');
+            blocks.forEach(block => {
+                block.style.display = 'none';
+            });
+            
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById('syllabus_' + subjectKey).style.display = 'block';
+            tabElement.classList.add('active');
+        }
+
+        // Accordion toggle functionality
+        function toggleAccordion(headerElement) {
+            const item = headerElement.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            const container = item.closest('.accordion');
+            const items = container.querySelectorAll('.accordion-item');
+            items.forEach(otherItem => {
+                otherItem.classList.remove('active');
+            });
+            
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
